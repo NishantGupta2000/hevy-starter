@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Starter</title>
+  <meta name="description" content="Setup check for a Hevy API project.">
+  <meta name="theme-color" content="#111214">
+  <meta name="apple-mobile-web-app-title" content="Starter">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <h1>The site is live</h1>
+    <p class="lead">Each line below checks one part of the setup.</p>
+    <ul class="checks">
+      <li><span>Page loads</span><b id="page">Checking</b></li>
+      <li><span>Server code runs</span><b id="server">Checking</b></li>
+      <li><span>Hevy keys added</span><b id="keys">Checking</b></li>
+      <li><span>Opened from Home Screen</span><b id="installed">Checking</b></li>
+    </ul>
+    <h2>Redirect URI for Hevy</h2>
+    <p class="uri" id="uri"></p>
+    <button id="copy" type="button">Copy redirect URI</button>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
