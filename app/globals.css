@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme {
+  --color-card: #1c1c1e;
+  --color-control: #2c2c2e;
+  --color-line: #2c2c2e;
+  --color-muted: #98989f;
+  --color-accent: #0a8aff;
+  --color-trophy: #ffc917;
+  --color-done: #4cb82e;
+  --color-done-row: #14300c;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-black text-white antialiased;
+  }
+
+  button,
+  a {
+    @apply outline-offset-2 focus-visible:outline-2 focus-visible:outline-accent;
+  }
+
+  button {
+    @apply cursor-pointer;
+  }
+}

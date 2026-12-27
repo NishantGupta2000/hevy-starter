@@ -1,20 +1,29 @@
-# Penwing
+# Lift Log (working name)
 
-Connects to a Hevy account and shows the last five workouts. Built for Hevy Labs.
-Penwing is an independent project and is not run or endorsed by Hevy.
+A plain base app that shows your own Hevy workouts, for trying ideas on. Built for
+Hevy Labs. It is an independent project and is not run or endorsed by Hevy.
 
-- `index.html`, `style.css`, `app.js`: the page
-- `oauth/callback.html`: where Hevy returns people after they approve access
-- `api/`: server code for login, workouts and log out
+- **Home:** your workouts, each opening to its sets and records
+- **Workout:** workouts you repeat, with a practice log that saves nothing
+- **Profile:** weekly volume, a calendar and your week streak
 
-Set `HEVY_CLIENT_ID` and `HEVY_CLIENT_SECRET` in Vercel, under Settings >
-Environment Variables. Never put them in these files. The app address is set
-at the top of `api/_session.js`.
+## Run it
+
+1. Create `.env.development` with `APP_URL=http://localhost:3000`.
+2. Create `.env.local` with `HEVY_CLIENT_ID` and `HEVY_CLIENT_SECRET`. The Hevy app they
+   belong to needs the return address `http://localhost:3000/oauth/callback`.
+3. Run `npm install`, then `npm run dev`, and open http://localhost:3000.
+
+Git ignores both files. Never commit the keys. `npm test` runs the unit tests.
+
+## Where things are
+
+- `app/`: screens, login and the workouts endpoint
+- `components/`: shared parts of the screens
+- `lib/training/`: records, week streak, weekly volume and routines, with no screen code
+- `lib/hevy.ts`: calls to Hevy
 
 ## Working plan (proposal)
-
-The current page was only a connectivity test and can be thrown away. Nothing
-below is built yet. Comment on the pull request if you disagree with any of it.
 
 ### How we try several ideas
 
@@ -54,20 +63,3 @@ be in `.gitignore` before anyone creates it.
       `http://localhost:3000/oauth/callback`, and the staging address once it exists.
 - [ ] What do the [Hevy Labs rules](https://www.hevyapp.com/labs/rules/) say about
       judging, public or private repos, and entering more than one project?
-
-# Menstrual tracking
-
-Shows how a lifter's Hevy workouts change across their menstrual cycle. Built for Hevy Labs.
-Penwing is an independent project and is not run or endorsed by Hevy.
-
-- `index.html`, `style.css`, `app.js`: the screens
-- `cycle.js`: phase estimates, records and comparisons, all run in the browser
-- `sample.js`: made-up data for the sample view, at `/?demo`
-- `privacy.html`: what is stored and where
-- `oauth/callback.html`: where Hevy returns people after they approve access
-- `api/`: server code for login, workouts and log out
-
-Set `HEVY_CLIENT_ID` and `HEVY_CLIENT_SECRET` in Vercel, under Settings >
-Environment Variables. Never put them in these files. The app address is set
-at the top of `api/_session.js`.
-
