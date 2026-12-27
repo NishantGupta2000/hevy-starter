@@ -19,6 +19,13 @@ Copy this to the top of the list:
 Keep it short and in plain words. This repo is public, so leave out keys, personal
 details and anyone's workout data.
 
+## 2026-12-28: Fix the live site
+
+- `vercel.json` tells Vercel to build the project as Next.js. Without it, every page on the
+  live site showed "404 not found"
+- `.env.production` holds the live site's address, which login needs. It is in the repo, so
+  never put keys in it
+
 ## 2026-12-28: Fresh start with a plain base app
 
 The earlier site was replaced. This is now the starting point for every new idea.
