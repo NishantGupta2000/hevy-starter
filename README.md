@@ -27,7 +27,8 @@ This applies to everyone, including AI coding sessions.
    belong to needs the return address `http://localhost:3000/oauth/callback`.
 3. Run `npm install`, then `npm run dev`, and open http://localhost:3000.
 
-Git ignores both files. Never commit the keys. `npm test` runs the unit tests.
+Git ignores both files. Never commit the keys. The live address is in `.env.production`,
+which is in the repo, so keep keys out of it. `npm test` runs the unit tests.
 
 ## Where things are
 
@@ -59,8 +60,6 @@ Add a database only when an idea needs one. Keep the `/oauth/callback` address a
 
 - [ ] Encrypt the login cookie. The Hevy access token is stored in it as plain text.
 - [ ] Renew logins, which end after an hour. Each Hevy refresh token works only once.
-- [ ] Set `APP_URL=https://hevy-starter.vercel.app` in Vercel, and check that Vercel builds
-      the project as Next.js.
 - [ ] Add a privacy page.
 - [ ] Load workouts faster. About 230 workouts take around 6 seconds.
 
