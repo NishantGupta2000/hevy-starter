@@ -54,3 +54,20 @@ be in `.gitignore` before anyone creates it.
       `http://localhost:3000/oauth/callback`, and the staging address once it exists.
 - [ ] What do the [Hevy Labs rules](https://www.hevyapp.com/labs/rules/) say about
       judging, public or private repos, and entering more than one project?
+
+# Menstrual tracking
+
+Shows how a lifter's Hevy workouts change across their menstrual cycle. Built for Hevy Labs.
+Penwing is an independent project and is not run or endorsed by Hevy.
+
+- `index.html`, `style.css`, `app.js`: the screens
+- `cycle.js`: phase estimates, records and comparisons, all run in the browser
+- `sample.js`: made-up data for the sample view, at `/?demo`
+- `privacy.html`: what is stored and where
+- `oauth/callback.html`: where Hevy returns people after they approve access
+- `api/`: server code for login, workouts and log out
+
+Set `HEVY_CLIENT_ID` and `HEVY_CLIENT_SECRET` in Vercel, under Settings >
+Environment Variables. Never put them in these files. The app address is set
+at the top of `api/_session.js`.
+
