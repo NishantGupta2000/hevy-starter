@@ -1,10 +1,12 @@
-# Hevy project starter
+# Penwing
 
-A blank installable website used to prove the setup before building a feature.
+Connects to a Hevy account and shows the last five workouts. Built for Hevy Labs.
+Penwing is an independent project and is not run or endorsed by Hevy.
 
 - `index.html`, `style.css`, `app.js`: the page
-- `api/health.js`: a small piece of server code
-- `oauth/callback.html`: placeholder for the Hevy login return page
+- `oauth/callback.html`: where Hevy returns people after they approve access
+- `api/`: server code for login, workouts and log out
 
-Hevy keys belong in Vercel, under Settings > Environment Variables, as
-`HEVY_CLIENT_ID` and `HEVY_CLIENT_SECRET`. Never put them in these files.
+Set `HEVY_CLIENT_ID` and `HEVY_CLIENT_SECRET` in Vercel, under Settings >
+Environment Variables. Never put them in these files. The app address is set
+at the top of `api/_session.js`.

@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Starter</title>
-  <meta name="description" content="Setup check for a Hevy API project.">
+  <title>Penwing</title>
+  <meta name="description" content="See your recent Hevy workouts.">
   <meta name="theme-color" content="#111214">
-  <meta name="apple-mobile-web-app-title" content="Starter">
+  <meta name="apple-mobile-web-app-title" content="Penwing">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" href="/icons/icon-192.png">
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
@@ -14,17 +14,24 @@
 </head>
 <body>
   <main>
-    <h1>The site is live</h1>
-    <p class="lead">Each line below checks one part of the setup.</p>
-    <ul class="checks">
-      <li><span>Page loads</span><b id="page">Checking</b></li>
-      <li><span>Server code runs</span><b id="server">Checking</b></li>
-      <li><span>Hevy keys added</span><b id="keys">Checking</b></li>
-      <li><span>Opened from Home Screen</span><b id="installed">Checking</b></li>
-    </ul>
-    <h2>Redirect URI for Hevy</h2>
-    <p class="uri" id="uri"></p>
-    <button id="copy" type="button">Copy redirect URI</button>
+    <p class="notice" id="notice" role="alert" hidden></p>
+
+    <section id="signed-out" hidden>
+      <h1>Connect your Hevy account</h1>
+      <p class="lead">See your last five workouts here.</p>
+      <a class="button" href="/api/login">Connect Hevy</a>
+      <p class="small">Penwing asks to read your workouts and only shows them to you. It does not save them. Your login is kept encrypted in this browser. Penwing is an independent project and is not run or endorsed by Hevy.</p>
+    </section>
+
+    <section id="signed-in" hidden>
+      <h1>Your last workouts</h1>
+      <p class="lead" id="who"></p>
+      <ol class="workouts" id="workouts"></ol>
+      <button id="logout" type="button">Log out</button>
+      <p class="small">To remove access completely, open your profile settings in Hevy and go to Apps and AI plugins.</p>
+    </section>
+
+    <p class="lead" id="loading">Loading</p>
   </main>
   <script src="/app.js"></script>
 </body>

@@ -11,15 +11,15 @@ main {
 h1 { font-size: 32px; line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 8px; }
 h2 { font-size: 17px; margin: 40px 0 8px; }
 .lead { color: #a6a8ad; margin: 0 0 32px; }
-.checks { list-style: none; margin: 0; padding: 0; border-top: 1px solid #2b2d31; }
-.checks li {
-  display: flex; justify-content: space-between; gap: 16px;
-  padding: 14px 0; border-bottom: 1px solid #2b2d31;
-}
-.checks b { font-weight: 500; color: #a6a8ad; text-align: right; }
-.checks b.ok { color: #7fd1a0; }
-.checks b.bad { color: #f0a08a; }
-.uri { font: 15px/1.5 ui-monospace, Menlo, monospace; overflow-wrap: anywhere; margin: 0 0 16px; }
+[hidden] { display: none !important; }
+.small { color: #a6a8ad; font-size: 14px; margin: 16px 0 0; }
+.notice { border: 1px solid #f0a08a; color: #f0a08a; border-radius: 10px; padding: 12px 14px; margin: 0 0 32px; }
+.workouts, .workouts ul { list-style: none; margin: 0; padding: 0; }
+.workouts > li { border-top: 1px solid #2b2d31; padding: 20px 0; }
+.workouts h2 { margin: 0; overflow-wrap: anywhere; }
+.when { color: #a6a8ad; font-size: 15px; margin: 0 0 12px; }
+.workouts ul li { display: flex; justify-content: space-between; gap: 16px; font-size: 15px; padding: 3px 0; }
+.sets { color: #a6a8ad; white-space: nowrap; }
 button, .button {
   display: block; width: 100%; padding: 14px; border: 0; border-radius: 10px;
   background: #f2f2f0; color: #111214; font: inherit; font-weight: 600;

@@ -4,14 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <title>Login return page</title>
+  <title>Connecting to Hevy</title>
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <main>
-    <h1>The return page works</h1>
-    <p class="lead">Hevy will send people here after they approve the app. The login itself is not built yet.</p>
-    <a class="button" href="/">Back to setup checks</a>
-  </main>
+  <main><p class="lead">Connecting to Hevy</p></main>
+  <script>location.replace("/api/callback" + location.search);</script>
 </body>
 </html>
