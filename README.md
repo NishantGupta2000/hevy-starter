@@ -5,7 +5,20 @@ Hevy Labs. It is an independent project and is not run or endorsed by Hevy.
 
 - **Home:** your workouts, each opening to its sets and records
 - **Workout:** workouts you repeat, with a practice log that saves nothing
-- **Profile:** weekly volume, a calendar and your week streak
+- **Profile:** your photo and bio, weekly volume, a calendar and your week streak
+
+## Start here
+
+**This is a fresh start.** The base app only shows your Hevy workouts, and no new idea has
+been built on it yet. The code before 28 December 2026 was an earlier experiment, so don't
+plan from it.
+
+1. Read the [changelog](CHANGELOG.md) to see what exists and what changed last.
+2. Start a new branch from the latest base for each idea. Keep the base itself plain.
+3. **Update the [changelog](CHANGELOG.md) as you go.** Before you push, add a short summary
+   of what changed, especially for a new feature.
+
+This applies to everyone, including AI coding sessions.
 
 ## Run it
 
@@ -23,43 +36,35 @@ Git ignores both files. Never commit the keys. `npm test` runs the unit tests.
 - `lib/training/`: records, week streak, weekly volume and routines, with no screen code
 - `lib/hevy.ts`: calls to Hevy
 
-## Working plan (proposal)
+## Working plan
 
-### How we try several ideas
+One repo and one Vercel project. Each idea gets its own branch. We compare them, pick the
+strongest and merge that one.
 
-One repo and one Vercel project. Each idea gets its own page and folder, for
-example `/ideas/recap`, and they all share one Hevy login. After about a week we
-pick the strongest one and hide the rest.
+1. Make one branch per idea or change.
+2. Add a changelog entry.
+3. Open a pull request into `main` and check it.
+4. Merge once it looks right. The live site updates when `main` changes.
 
 | Where | Hevy login | Use it for |
 |---|---|---|
-| Localhost | Yes, if Hevy accepts a localhost address | Building with real workouts |
-| Pull request test links | No, sample workouts | A quick look at a change |
-| Staging link | Yes, once its address is added in Hevy | Trying ideas together |
-| Main link | Yes | What the judges see |
+| Localhost | Yes, tested | Building with real workouts |
+| Pull request test links | No, as Hevy needs each address added first | Checking that a change builds |
+| Main link | Yes, once the steps below are done | What the judges see |
 
-### How we work together
+Add a database only when an idea needs one. Keep the `/oauth/callback` address and the
+`HEVY_CLIENT_ID` and `HEVY_CLIENT_SECRET` names, or login will break.
 
-1. One branch per idea or change.
-2. Open a pull request and check its test link.
-3. Merge to `main` once it looks right.
+## Before this goes live
 
-Hevy keys never go in the repo. For localhost they go in `.env.local`, which must
-be in `.gitignore` before anyone creates it.
+- [ ] Encrypt the login cookie. The Hevy access token is stored in it as plain text.
+- [ ] Renew logins, which end after an hour. Each Hevy refresh token works only once.
+- [ ] Set `APP_URL=https://hevy-starter.vercel.app` in Vercel, and check that Vercel builds
+      the project as Next.js.
+- [ ] Add a privacy page.
+- [ ] Load workouts faster. About 230 workouts take around 6 seconds.
 
-### Suggested stack
+## To confirm
 
-- Next.js with TypeScript, and Tailwind CSS
-- No database until an idea needs one
-- Keep the existing login logic, the `/oauth/callback` address, and the
-  `HEVY_CLIENT_ID` and `HEVY_CLIENT_SECRET` names
-
-### To confirm
-
-- [ ] Is the Vercel project on Hobby or Pro? On Hobby, [Vercel only deploys
-      commits by the account owner](https://vercel.com/docs/git) while the repo is
-      private. Making the repo public avoids this.
-- [ ] Does Hevy allow more than one return address for the app? If so, try adding
-      `http://localhost:3000/oauth/callback`, and the staging address once it exists.
-- [ ] What do the [Hevy Labs rules](https://www.hevyapp.com/labs/rules/) say about
-      judging, public or private repos, and entering more than one project?
+- [ ] What do the [Hevy Labs rules](https://www.hevyapp.com/labs/rules/) say about judging
+      and entering more than one project?
