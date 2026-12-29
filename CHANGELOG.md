@@ -19,6 +19,12 @@ Copy this to the top of the list:
 Keep it short and in plain words. This repo is public, so leave out keys, personal
 details and anyone's workout data.
 
+## 2026-12-29: Add the cycle tracking idea
+
+- [`PRODUCT_IDEA.md`](PRODUCT_IDEA.md) describes the first idea: training with your cycle,
+  phase medals, flexible streaks and Cycle Wrapped
+- It is a draft for discussion. Nothing in it has been built yet
+
 ## 2026-12-28: Fix the live site
 
 - `vercel.json` tells Vercel to build the project as Next.js. Without it, every page on the
